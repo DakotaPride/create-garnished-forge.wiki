@@ -1,5 +1,64 @@
 Here, you'll find useful information for developers who are looking to make addons for the Create: Garnished Reworked mod.
 
+## Adding Custom Fan Processing Entity Conversions
+
+**This content is not yet available for download or for developers**
+
+Within the `CreateGarnishedUtils` class, you'll find some helpful methods that allow you to create custom entity conversions utilising fan processing types.
+
+```
+    public static <T extends LivingEntity> void hauntingEntityConversion(Level level, Entity entity, EntityType<T> convertingTo) {
+        createFanProcessingEntityConversion(level, entity, convertingTo, "Haunting");
+    }
+    
+    public static <T extends LivingEntity> void washingEntityConversion(Level level, Entity entity, EntityType<T> convertingTo) {
+        createFanProcessingEntityConversion(level, entity, convertingTo, "Washing");
+    }
+    
+    public static <T extends LivingEntity> void smokingEntityConversion(Level level, Entity entity, EntityType<T> convertingTo) {
+        createFanProcessingEntityConversion(level, entity, convertingTo, "Smoking");
+    }
+    
+    public static <T extends LivingEntity> void blastingEntityConversion(Level level, Entity entity, EntityType<T> convertingTo) {
+        createFanProcessingEntityConversion(level, entity, convertingTo, "Blasting");
+    }
+```
+
+These methods utilise a base method that actually does all of the work:
+
+`<T extends LivingEntity> void createFanProcessingEntityConversion(Level level, Entity entity, EntityType<T> convertingTo, String processingType)`
+
+These methods can then be mixin'd into the base fan processing type class, an example that's used in the mod can be found below:
+
+```
+import com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes;
+import net.dakotapride.creategarnished.registry.CreateGarnishedConfigs;
+import net.dakotapride.creategarnished.registry.CreateGarnishedUtils;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(value = AllFanProcessingTypes.HauntingType.class, remap = false)
+public class HauntingTypeMixin {
+    @Inject(method = "affectEntity", at = @At("RETURN"), remap = false)
+    private void affectEntity(Entity entity, Level level, CallbackInfo ci) {
+        if (entity.getType() == EntityType.GUARDIAN && CreateGarnishedConfigs.server().entity.enableElderGuardianConversion.get())
+            CreateGarnishedUtils.hauntingEntityConversion(level, entity, EntityType.ELDER_GUARDIAN);
+
+        if (entity.getType() == EntityType.COW && CreateGarnishedConfigs.server().entity.enableMooshroomConversion.get())
+            CreateGarnishedUtils.hauntingEntityConversion(level, entity, EntityType.MOOSHROOM);
+    }
+}
+```
+
+Once you've got the mixin itself created, you must add a check for the `EntityType`, this will be the "input" for the conversion. The EntityType passed in the `hauntingEntityConversion` method shown above is the resulting entity from the conversion. So, for instance, a Cow will be turned into a Mooshroom if put into the airflow of a soul campfire in front of an Encased Fan, assuming that it's enabled inside of the server -> entity config.
+
+Of course, the "enableXConversion.get()" is optional for your mod and is really only necessary if you yourself add configuration files to your mod.
+
 ## Adding Unique Pressurised Hatchet Drops
 
 **This content is not yet available for download or for developers**
