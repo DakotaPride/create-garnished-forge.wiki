@@ -83,7 +83,7 @@ public class ExampleModItems {
 }
 ```
 
-In-game visual: 
+Example in-game visual: 
 
 <img width="700" height="320" alt="2025-07-16_09 52 37" src="https://github.com/user-attachments/assets/a1a733c0-d653-4d6c-b14a-6bf82bef9db9" />
 
@@ -107,7 +107,7 @@ public class ExampleModItems {
 }
 ```
 
-In-game visual:
+Example in-game visual:
 
 <img width="700" height="320" alt="2025-07-16_09 52 27" src="https://github.com/user-attachments/assets/4bd9c32b-2b06-4147-b480-1823ae0c3536" />
 
