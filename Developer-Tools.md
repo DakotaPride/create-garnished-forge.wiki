@@ -1,5 +1,37 @@
 Here, you'll find useful information for developers who are looking to make addons for the Create: Garnished Reworked mod.
 
+## Adding Create: Garnished Reworked as a dependency to your project
+
+**Work in progress, you may experience errors when attempting to load**
+
+Add to your `gradle.properties` file (this is technically optional, but will make it easier to reference this value in other files as well)
+```
+patchouli_version=87
+minecraft_version=1.21.1
+create_garnished_reworked_version=0.1.4.9.2
+```
+
+Add to your `build.gradle` file
+```
+repositories {
+    // For Patchouli dependency
+    maven { url 'https://maven.blamejared.com' }
+    // For Create: Garnished Reworked dependency
+    maven { url = "https://api.modrinth.com/maven" }
+}
+
+dependencies {
+    // create_garnished_reworked_version = the version of Create: Garnished Reworked you're depending on, 0.1.4.9.2 for this example
+    // minecraft_version = the version of minecraft you are developing on, 1.21.1 for this example
+    runtimeOnly ("maven.modrinth:create-garnished-reworked:${create_garnished_reworked_version}+${minecraft_version}")
+    compileOnly ("maven.modrinth:create-garnished-reworked:${create_garnished_reworked_version}+${minecraft_version}")
+
+    // minecraft_version = the version of minecraft you are developing on, 1.21.1 for this example
+    // patchouli_version = the version of patchouli that you're using in the dev environment, 87 for this example
+    implementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouli_version}-NEOFORGE"
+}
+```
+
 ## Adding Custom Fan Processing Entity Conversions
 
 **This content is not yet available for download or for developers**
