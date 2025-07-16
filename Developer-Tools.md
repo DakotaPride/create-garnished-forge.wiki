@@ -63,7 +63,57 @@ Of course, the "enableXConversion.get()" is optional for your mod and is really 
 
 **This content is not yet available for download or for developers**
 
-First, let's briefly go over the basic functionality behind the Pressurised Hatchet and the MobConditions class. The Pressurised Hatchet will allow for additional items to be dropped upon defeating certain mobs. This offers both extra items and unique items to be dropped. For example, slimes have a chance to drop additional slime balls but also have a chance to drop a unique item - elastic strands.
+### Item Registration
+
+While not a requirement, for any custom items that you implement that are dropped by a given mob, you can utilise the `FromHatchetItem` class on item registration. The most common way that you'll use this class is with the parameters `(EntityType<?> type, Properties properties)`. Simply pass an EntityType (EntityType.ZOMBIE, for example) and then the properties can be passed through the supplier. Assuming that you're using the standard way of registering items with the `CreateRegistrate` class added by the base Create mod, an example can be found below:
+
+```
+import com.tterrag.registrate.util.entry.ItemEntry;
+import net.dakotapride.creategarnished.CreateGarnished;
+import net.dakotapride.creategarnished.item.FromHatchetItem;
+import net.minecraft.world.entity.EntityType;
+
+public class ExampleModItems {
+
+    static {
+        ExampleMod.REGISTRATE.setCreativeTab(ExampleModCreativeModeTabs.GARNISHED);
+    }
+
+    public static final ItemEntry<FromHatchetItem> ZOMBIE_BRAIN = ExampleMod.REGISTRATE.item("zombie_brain", p -> new FromHatchetItem(EntityType.ZOMBIE, p)).register();
+}
+```
+
+In-game visual: 
+
+<img width="700" height="320" alt="2025-07-16_09 52 37" src="https://github.com/user-attachments/assets/a1a733c0-d653-4d6c-b14a-6bf82bef9db9" />
+
+There's an additional set of parameters for when an item can be dropped by multiple mobs. `(List<EntityType<?>> typeList, Properties properties)`. Pass a list with EntityType entries. Again, an example is shown below:
+
+```
+import com.tterrag.registrate.util.entry.ItemEntry;
+import net.dakotapride.creategarnished.CreateGarnished;
+import net.dakotapride.creategarnished.item.FromHatchetItem;
+import net.minecraft.world.entity.EntityType;
+
+import java.util.List;
+
+public class ExampleModItems {
+
+    static {
+        ExampleMod.REGISTRATE.setCreativeTab(ExampleModCreativeModeTabs.GARNISHED);
+    }
+
+    public static final ItemEntry<FromHatchetItem> ZOMBIE_BRAIN = ExampleMod.REGISTRATE.item("zombie_brain", p -> new FromHatchetItem(List.of(EntityType.ZOMBIE, EntityType.HUSK, EntityType.DROWNED), p)).register();
+}
+```
+
+In-game visual:
+
+<img width="700" height="320" alt="2025-07-16_09 52 27" src="https://github.com/user-attachments/assets/4bd9c32b-2b06-4147-b480-1823ae0c3536" />
+
+### Making the item drop upon death
+
+Let's briefly go over the basic functionality behind the Pressurised Hatchet and the MobConditions class. The Pressurised Hatchet will allow for additional items to be dropped upon defeating certain mobs. This offers both extra items and unique items to be dropped. For example, slimes have a chance to drop additional slime balls but also have a chance to drop a unique item - elastic strands.
 
 The MobConditions class provides some helpful methods and variables for you to utilise within your own project.
 
@@ -110,7 +160,9 @@ import net.dakotapride.creategarnished.event.hatchet.MobConditions;
 public class ExampleConditions extends MobConditions {
 
     public static void applyConditions(LivingEntity entity, LivingEntity attacker, DamageSource source) {
-        createDropConditions(entity, EntityType.WITHER, attacker, Items.WITHER_SKELETON_SKULL, 2, 40, source, false);
+        createDropConditions(entity, EntityType.ZOMBIE, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 80, source, false);
+        createDropConditions(entity, EntityType.HUSK, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 60, source, false);
+        createDropConditions(entity, EntityType.DROWNED, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 40, source, false);
     }
 
     @EventBusSubscriber(modid = ExampleMod.ID, bus = EventBusSubscriber.Bus.GAME)
