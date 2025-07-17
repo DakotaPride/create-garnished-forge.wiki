@@ -39,7 +39,7 @@ dependencies {
 
 | Tag | Purpose |
 | -------- | -------- |
-| `creategarnished:item/acceptable_birbs_for_flapjack` | Which birbs (birds) are applicable to be fed a flapjack (pancake) for the `Rest in Peace Birb` advancement |
+| `creategarnished:entity_type/acceptable_birbs_for_flapjack` | Which birbs (birds) are applicable to be fed a flapjack (pancake) for the `Rest in Peace Birb` advancement |
 | `creategarnished:item/special_foods/birch` | Which foods will provide the Speed status effect while inside of a Birch Forest biome |
 | `creategarnished:item/special_foods/flower` | Which foods will provide the Regeneration status effect while inside of a Flower Forest biome |
 | `creategarnished:item/special_foods/jungle` | Which foods will provide the Haste status effect while inside of a Jungle biome |
@@ -83,6 +83,69 @@ public class CreateGarnishedDamageSources {
 `nut_allergy` or `DamageSource nutAllergy(Level level)` is, of course, called whenever the player consumes a food that has the item tag `causes_nut_allergy_consequences` applied to it while that player is inflicted with the Nut Allergy status effect.
 
 ### Criteria Triggers
+
+```
+import net.dakotapride.creategarnished.CreateGarnished;
+import net.dakotapride.creategarnished.advancement.DejojoTheAwsomeTrigger;
+import net.dakotapride.creategarnished.advancement.FeedFlapjackToFlapjackTrigger;
+import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.critereon.KilledTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+public class CreateGarnishedTriggers {
+    private static final DeferredRegister<CriterionTrigger<?>> CRITERION_TRIGGERS = DeferredRegister.create(BuiltInRegistries.TRIGGER_TYPES, CreateGarnished.ID);
+
+    public static final Supplier<DejojoTheAwsomeTrigger> DEJOJO =
+            CRITERION_TRIGGERS.register("the_one_who_started_it_all", DejojoTheAwsomeTrigger::new);
+    public static final Supplier<FeedFlapjackToFlapjackTrigger> FLAPJACK =
+            CRITERION_TRIGGERS.register("flapjack", FeedFlapjackToFlapjackTrigger::new);
+    public static final Supplier<KilledTrigger> KILLED_USING_HATCHET =
+            CRITERION_TRIGGERS.register("killed_using_hatchet", KilledTrigger::new);
+    public static final Supplier<KilledTrigger> BLOODLUST =
+            CRITERION_TRIGGERS.register("1000_hatchet_kills", KilledTrigger::new);
+    public static final Supplier<KilledTrigger> MONSTER =
+            CRITERION_TRIGGERS.register("monster", KilledTrigger::new);
+
+    public static void register(IEventBus bus) {
+        CRITERION_TRIGGERS.register(bus);
+    }
+}
+```
+
+`DEJOJO` is triggered when a player joins a world with the same UUID as [DejojoTheAwsome](https://www.youtube.com/@dejojotheawsome).
+
+`FLAPJACK` is triggered when a player feeds a pancake to a mob that is both tagged as `acceptable_birbs_for_flapjack` and also named flapjack via a name tag or, if the given mob allows it, from an anvil.
+
+`KILLED_USING_HATCET` is triggered when a mob is killed with a hatchet and also drops an item as a result of being killed by a hatchet.
+
+`BLOODLUST` is triggered when the `HATCHET_KILLS` statistics value reaches a value of 1000.
+
+`MONSTER` is triggered when the `MONSTER_HATCHET_KILLS` statistics value reaches a value of 1000.
+
+### Statistics
+
+```
+import net.dakotapride.creategarnished.CreateGarnished;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class CreateGarnishedStatisics {
+    public static final DeferredRegister<ResourceLocation> STATS = DeferredRegister.create(BuiltInRegistries.CUSTOM_STAT, CreateGarnished.ID);
+
+    public static final DeferredHolder<ResourceLocation, ResourceLocation> HATCHET_KILLS = STATS.register("hatchet_kills", () -> CreateGarnished.asResource("hatchet_kills"));
+    public static final DeferredHolder<ResourceLocation, ResourceLocation> MONSTER_HATCHET_KILLS = STATS.register("monster_hatchet_kills", () -> CreateGarnished.asResource("monster_hatchet_kills"));
+}
+```
+
+`HATCHET_KILLS` tracks the amount of kills that the player has achieved while using a hatchet. This also requires that the given mob slain drops extra or unique items as a result of the weapon used being a hatchet.
+
+`MONSTER_HATCHET_KILLS` tracks the amount of kills that the player has achieved while using a hatchet in reference to baby mobs. This also requires that the given mob slain drops extra or unique items as a result of the weapon used being a hatchet.
 
 ## Adding Suspicious Stew to Trades
 
