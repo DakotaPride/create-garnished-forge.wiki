@@ -175,6 +175,9 @@ This variable allows you to easily access the HatchetConfig class and any values
 
 Checks to see if the main hand item of the attacking entity - the player, more often than not - is a Pressurised Hatchet.
 
+`boolean requireSpecificHatchetItem(LivingEntity attacker, PressurisedHatchetItem item)`
+
+Checks to see if the hatchet being used is the correct item. This isn't used in the base Create: Garnished Reworked mod, but is useful if you add a custom hatchet item.
 
 `void createSoundEvents(LivingEntity)`
 
@@ -262,4 +265,48 @@ public class ExampleModItems {
 }
 ```
 
-After this, your custom hatchet will now function just like the basic Pressurised Hatchet. However, if you want the drops to be exclusive to this specific hatchet, there's some additional methods you'll want to consider.
+After this, your custom hatchet will now function just like the basic Pressurised Hatchet. However, if you wish to make custom drops for only this specific hatchet item, you'll need to reference the `requireSpecificHatchetItem` method.
+
+An example can be seen below, continuing off the previous non-specific example.
+
+```
+import net.dev.examplemod.ExampleMod;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Items;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.dakotapride.creategarnished.event.hatchet.MobConditions;
+
+public class ExampleConditions extends MobConditions {
+
+    public static void applyConditions(LivingEntity entity, LivingEntity attacker, DamageSource source) {
+        if (!config.disableGlobalHatchetDrops.get()) {
+            createDropConditions(entity, EntityType.ZOMBIE, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 80, source, false);
+            createDropConditions(entity, EntityType.HUSK, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 60, source, false);
+            createDropConditions(entity, EntityType.DROWNED, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 40, source, false);
+        }
+    }
+
+    public static void applySpecificConditions(LivingEntity entity, LivingEntity attacker, DamageSource source) {
+        createDropConditions(entity, EntityType.WITHER_SKELETON, attacker, Items.WITHER_SKELETON_SKULL, 1, 80, source, false);
+    }
+
+    @EventBusSubscriber(modid = ExampleMod.ID, bus = EventBusSubscriber.Bus.GAME)
+    static class ExampleConditionsEvent {
+        private static void createExampleConditions(LivingDeathEvent event) {
+            LivingEntity entity = event.getEntity();
+            DamageSource source = event.getSource();
+
+            if (source.getEntity() != null && source.getEntity() instanceof LivingEntity attacker && MobConditions.accept(attacker)) {
+                applyConditions(entity, attacker, source);
+            }
+
+            if (source.getEntity() != null && source.getEntity() instanceof LivingEntity attacker && MobConditions.requireSpecificHatchetItem(attacker, ExampleModItems.BRASS_PRESSURISED_HATCHET.get())) {
+                applySpecificConditions(entity, attacker, source);
+            }
+        }
+    }
+}
+```
