@@ -1,6 +1,6 @@
 Here, you'll find useful information for developers who are looking to make addons for the Create: Garnished Reworked mod.
 
-## Adding Create: Garnished Reworked as a dependency to your project
+## Adding Create: Garnished Reworked as a Dependency to Your Project
 
 **Work in progress, you may experience errors when attempting to load**
 
@@ -35,19 +35,20 @@ dependencies {
 }
 ```
 
-## Useful tags for developers
+## Useful Tags For Developers
 
 | Tag | Purpose |
 | -------- | -------- |
-| `item/acceptable_birbs_for_flapjack` | Which birbs (birds) are applicable to be fed a flapjack (pancake) for the `Rest in Peace Birb` advancement |
-| `item/special_foods/birch` | Which foods will provide the Speed status effect while inside of a Birch Forest biome |
-| `item/special_foods/flower` | Which foods will provide the Regeneration status effect while inside of a Flower Forest biome |
-| `item/special_foods/jungle` | Which foods will provide the Haste status effect while inside of a Jungle biome |
-| `item/special_foods/taiga` | Which foods will provide the Invisibility status effect while inside of a Taiga biome |
-| `item/causes_nut_allergy_consequences` | Items that, upon being consumed, while hurt the player if they are inflicted with a Nut Allergy |
-| `item/stone_types/porphyry` | Items that are of the Porphyry stone type |
-| `block/stone_types/porphyry` | Blocks that are of the Porphyry stone type |
-| `fluid/applies_nut_allergy` | Fluids that will apply the Nut Allergy status effect while an entity is submerged inside of it |
+| `creategarnished:item/acceptable_birbs_for_flapjack` | Which birbs (birds) are applicable to be fed a flapjack (pancake) for the `Rest in Peace Birb` advancement |
+| `creategarnished:item/special_foods/birch` | Which foods will provide the Speed status effect while inside of a Birch Forest biome |
+| `creategarnished:item/special_foods/flower` | Which foods will provide the Regeneration status effect while inside of a Flower Forest biome |
+| `creategarnished:item/special_foods/jungle` | Which foods will provide the Haste status effect while inside of a Jungle biome |
+| `creategarnished:item/special_foods/taiga` | Which foods will provide the Invisibility status effect while inside of a Taiga biome |
+| `creategarnished:item/causes_nut_allergy_consequences` | Items that, upon being consumed, while hurt the player if they are inflicted with a Nut Allergy |
+| `creategarnished:item/stone_types/porphyry` | Items that are of the Porphyry stone type |
+| `creategarnished:block/stone_types/porphyry` | Blocks that are of the Porphyry stone type |
+| `creategarnished:fluid/applies_nut_allergy` | Fluids that will apply the Nut Allergy status effect while an entity is submerged inside of it |
+| `c:tools/hatchets` | While not used anywhere in code, if you add a custom hatchet item, it's best to add to this common item tag |
 
 ## Adding Custom Fan Processing Entity Conversions
 
@@ -174,6 +175,7 @@ This variable allows you to easily access the HatchetConfig class and any values
 
 Checks to see if the main hand item of the attacking entity - the player, more often than not - is a Pressurised Hatchet.
 
+
 `void createSoundEvents(LivingEntity)`
 
 Creates sounds upon defeating another mob with a Pressurised Hatchet. Defeating a mob without the Luck status effect will simply play the SOUL_ESCAPE sound event while defeating a mob with the Luck status effect will play both the SOUL_ESCAPE and NOTE_BLOCK_PLING sound events. The NOTE_BLOCK_PLING can be configured to not play. You won't need to reference this method if you're just adding mob drops, however.
@@ -231,3 +233,33 @@ public class ExampleConditions extends MobConditions {
     }
 }
 ```
+
+## Adding a Custom Hatchet Tool Item
+
+The `PressurisedHatchetItem` class can either be registered with no additional parameters or you can pass a `Tier` (Tiers.DIAMOND for example). The regular Pressurised Hatchet item introduced by Create: Garnished Reworked uses Tiers.IRON.
+
+An example for registration is shown below assuming that we're continuing off of the previous examples.
+
+```
+import com.tterrag.registrate.util.entry.ItemEntry;
+import net.dakotapride.creategarnished.CreateGarnished;
+import net.dakotapride.creategarnished.item.FromHatchetItem;
+import net.minecraft.world.entity.EntityType;
+
+public class ExampleModItems {
+
+    static {
+        ExampleMod.REGISTRATE.setCreativeTab(ExampleModCreativeModeTabs.GARNISHED);
+    }
+
+    public static final ItemEntry<FromHatchetItem> ZOMBIE_BRAIN = ExampleMod.REGISTRATE.item("zombie_brain", p -> new FromHatchetItem(EntityType.ZOMBIE, p)).register();
+
+    public static final ItemEntry<PressurisedHatchetItem> BRASS_PRESSURISED_HATCHET = ExampleMod.REGISTRATE.item("brass_pressurised_hatchet", p -> new PressurisedHatchetItem(Tiers.DIAMOND, p))
+            .properties(p -> p.stacksTo(1).durability(400).rarity(Rarity.UNCOMMON))
+            // If you want to have more information for your custom hatchet, change this to your needs
+            .onRegister(s -> ItemDescription.useKey(s, "item.creategarnished.pressurised_hatchet"))
+            .register();
+}
+```
+
+After this, your custom hatchet will now function just like the basic Pressurised Hatchet. However, if you want the drops to be exclusive to this specific hatchet, there's some additional methods you'll want to consider.
