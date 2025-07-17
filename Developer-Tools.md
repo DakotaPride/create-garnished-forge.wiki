@@ -177,6 +177,8 @@ The base `CreateGarnishedMobConditions` class utilises adjustable configuration 
 
 `createDropConditions(entity, EntityType.SNIFFER, attacker, CreateGarnishedItems.SNIFFER_FLUFF.get(), config.snifferFluffMaxCount.get(), config.chanceToDropSnifferFluff.get(), source, config.disableSnifferDrops.get());`
 
+If a given item is dropped by a wide range or a group of mobs, then you should utilise the `disableGlobalHatchetDrops` config value as a condition that needs to be met for the items to drop.
+
 A complete example can be seen below!
 
 ```
@@ -192,9 +194,11 @@ import net.dakotapride.creategarnished.event.hatchet.MobConditions;
 public class ExampleConditions extends MobConditions {
 
     public static void applyConditions(LivingEntity entity, LivingEntity attacker, DamageSource source) {
-        createDropConditions(entity, EntityType.ZOMBIE, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 80, source, false);
-        createDropConditions(entity, EntityType.HUSK, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 60, source, false);
-        createDropConditions(entity, EntityType.DROWNED, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 40, source, false);
+        if (!config.disableGlobalHatchetDrops.get()) {
+            createDropConditions(entity, EntityType.ZOMBIE, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 80, source, false);
+            createDropConditions(entity, EntityType.HUSK, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 60, source, false);
+            createDropConditions(entity, EntityType.DROWNED, attacker, ExampleModItems.ZOMBIE_BRAIN, 1, 40, source, false);
+        }
     }
 
     @EventBusSubscriber(modid = ExampleMod.ID, bus = EventBusSubscriber.Bus.GAME)
