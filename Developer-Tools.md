@@ -10,7 +10,7 @@ Add to your `gradle.properties` file (this is technically optional, but will mak
 ```
 minecraft_version=1.21.1
 patchouli_version=87
-patchouli_minecraft_version=1.21.0
+patchouli_minecraft_version=1.21
 create_garnished_reworked_version=0.1.4.9.2
 ```
 
