@@ -4,7 +4,7 @@ Here, you'll find useful information for developers who are looking to make addo
 
 **Work in progress, you may experience errors when attempting to load**
 
-Some of these values may already be present in your gradle.properties and build.gradle file. If they are already present, do not assign duplicates or add duplicate repositories or dependencies.
+Some of these values may already be present in your gradle.properties and build.gradle files. If they are already present, do not assign duplicates or add duplicate repositories or dependencies.
 
 Add to your `gradle.properties` file (this is technically optional, but will make it easier to reference this value in other files as well)
 ```
