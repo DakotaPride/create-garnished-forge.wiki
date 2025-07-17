@@ -4,10 +4,13 @@ Here, you'll find useful information for developers who are looking to make addo
 
 **Work in progress, you may experience errors when attempting to load**
 
+Some of these values may already be present in your gradle.properties and build.gradle file. If they are already present, do not assign duplicates or add duplicate repositories or dependencies.
+
 Add to your `gradle.properties` file (this is technically optional, but will make it easier to reference this value in other files as well)
 ```
-patchouli_version=87
 minecraft_version=1.21.1
+patchouli_version=87
+patchouli_minecraft_version=1.21.0
 create_garnished_reworked_version=0.1.4.9.2
 ```
 
@@ -28,7 +31,7 @@ dependencies {
 
     // minecraft_version = the version of minecraft you are developing on, 1.21.1 for this example
     // patchouli_version = the version of patchouli that you're using in the dev environment, 87 for this example
-    implementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouli_version}-NEOFORGE"
+    implementation "vazkii.patchouli:Patchouli:${patchouli_minecraft_version}-${patchouli_version}-NEOFORGE"
 }
 ```
 
