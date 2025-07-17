@@ -50,6 +50,95 @@ dependencies {
 | `creategarnished:fluid/applies_nut_allergy` | Fluids that will apply the Nut Allergy status effect while an entity is submerged inside of it |
 | `c:tools/hatchets` | While not used anywhere in code, if you add a custom hatchet item, it's best to add to this common item tag |
 
+## Useful Content Added by Create: Garnished Reworked
+
+### Damage Types/Sources
+
+```
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+
+public class CreateGarnishedDamageSources {
+    public static DamageSource elvenSweetBerryBush(Level level) {
+        return source(CreateGarnishedDamageTypes.ELVEN_SWEET_BERRY_BUSH, level);
+    }
+    public static DamageSource nutAllergy(Level level) {
+        return source(CreateGarnishedDamageTypes.NUT_ALLERGY, level);
+    }
+
+    private static DamageSource source(ResourceKey<DamageType> key, LevelReader level) {
+        Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
+        return new DamageSource(registry.getHolderOrThrow(key));
+    }
+}
+```
+
+`elven_sweet_berry_bush` or `DamageSource elvenSweetBerryBush(Level level)` is, of course, called whenever the player (or any living entity) walks through an Elven Sweet Berry Bush.
+
+`nut_allergy` or `DamageSource nutAllergy(Level level)` is, of course, called whenever the player consumes a food that has the item tag `causes_nut_allergy_consequences` applied to it while that player is inflicted with the Nut Allergy status effect.
+
+### Criteria Triggers
+
+## Adding Suspicious Stew to Trades
+
+`CustomSuspiciousStewTradeOptions` is a rehashed version of the `VillagerTrades.SuspiciousStewForEmerald` class that instead of implementing ItemListing, extends MerchantOffer.
+
+Here's an example that's used in the base mod:
+
+```
+import com.simibubi.create.AllItems;
+import net.dakotapride.creategarnished.CreateGarnished;
+import net.dakotapride.creategarnished.registry.CreateGarnishedBlocks;
+import net.dakotapride.creategarnished.registry.CreateGarnishedItems;
+import net.dakotapride.creategarnished.util.CustomSuspiciousStewTradeOptions;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.village.WandererTradesEvent;
+
+import java.util.List;
+
+@EventBusSubscriber(modid = CreateGarnished.ID, bus = EventBusSubscriber.Bus.GAME)
+public class CreateGarnishedWanderingTraderTrades {
+
+    @SubscribeEvent
+    public static void addWanderingTrades(WandererTradesEvent event) {
+        List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
+        List<VillagerTrades.ItemListing> rareTrades = event.getRareTrades();
+
+        List<Holder<MobEffect>> effects = List.of(
+                MobEffects.NIGHT_VISION,
+                MobEffects.DIG_SPEED,
+                MobEffects.MOVEMENT_SPEED,
+                MobEffects.DAMAGE_RESISTANCE,
+                MobEffects.FIRE_RESISTANCE,
+                MobEffects.DAMAGE_BOOST,
+                MobEffects.HEALTH_BOOST,
+                MobEffects.INVISIBILITY,
+                MobEffects.JUMP,
+                MobEffects.LUCK,
+                MobEffects.SLOW_FALLING
+        );
+
+        effects.forEach(effect -> rareTrades.add(((entity, randomSource) ->
+                new CustomSuspiciousStewTradeOptions(CustomSuspiciousStewTradeOptions.getSuspiciousStewForTradeOffer(), effect))));
+    }
+
+}
+```
+
 ## Adding Custom Fan Processing Entity Conversions
 
 **This content is not yet available for download or for developers**
