@@ -147,6 +147,14 @@ public class CreateGarnishedStatisics {
 
 `MONSTER_HATCHET_KILLS` tracks the amount of kills that the player has achieved while using a hatchet in reference to baby mobs. This also requires that the given mob slain drops extra or unique items as a result of the weapon used being a hatchet.
 
+## Patchouli Categories added by Create: Garnished Reworked
+
+`biome_specifics` encompasses content that is unique to given biomes, as you might guess.
+
+`foods` goes over groups of food or individual foods, how to create them, and if they provide any status effects or have special functionality.
+
+`utilities`, while could also be a misc category, has useful information for technical players. For instance, this category has the `hatchet` and `biome_effects` entries. The `hatchet` entry going over functionality of the Pressurised Hatchet and the `biome_effects` entry going over how some foods will provide an additional status effect upon being consumed while within it's biome of origin.
+
 ## Adding Suspicious Stew to Trades
 
 `CustomSuspiciousStewTradeOptions` is a rehashed version of the `VillagerTrades.SuspiciousStewForEmerald` class that instead of implementing ItemListing, extends MerchantOffer.
