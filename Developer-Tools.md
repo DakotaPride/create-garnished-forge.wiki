@@ -35,6 +35,20 @@ dependencies {
 }
 ```
 
+## Useful tags for developers
+
+| Tag | Purpose |
+| -------- | -------- |
+| `item/acceptable_birbs_for_flapjack` | Which birbs (birds) are applicable to be fed a flapjack (pancake) for the `Rest in Peace Birb` advancement |
+| `item/special_foods/birch` | Which foods will provide the Speed status effect while inside of a Birch Forest biome |
+| `item/special_foods/flower` | Which foods will provide the Regeneration status effect while inside of a Flower Forest biome |
+| `item/special_foods/jungle` | Which foods will provide the Haste status effect while inside of a Jungle biome |
+| `item/special_foods/taiga` | Which foods will provide the Invisibility status effect while inside of a Taiga biome |
+| `item/causes_nut_allergy_consequences` | Items that, upon being consumed, while hurt the player if they are inflicted with a Nut Allergy |
+| `item/stone_types/porphyry` | Items that are of the Porphyry stone type |
+| `block/stone_types/porphyry` | Blocks that are of the Porphyry stone type |
+| `fluid/applies_nut_allergy` | Fluids that will apply the Nut Allergy status effect while an entity is submerged inside of it |
+
 ## Adding Custom Fan Processing Entity Conversions
 
 **This content is not yet available for download or for developers**
