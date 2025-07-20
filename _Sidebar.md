@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Configuration]]
-* [[Crops]]
+* [[Vegetation]]
 * [[Misc Ingredients]]
 * [[Bottled Foods or Ingredients]]
 * [[Core foods]]
