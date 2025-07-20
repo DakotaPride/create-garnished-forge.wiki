@@ -5,5 +5,7 @@
 * [[Bottled Foods or Ingredients]]
 * [[Pressurised Hatchet]]
 * [[Unique Items Dropped via Hatchets]]
+* [[Decorative Blocks]]
+* [[Fluid Interactions]]
 * [[Developer Tools]]
 * [[Credits]]
