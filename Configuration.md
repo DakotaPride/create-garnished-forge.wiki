@@ -116,6 +116,34 @@ Defaults to **true**.
 
 Defaults to **true**.
 
+### Hatchet / SUPPORTED MOB OR MOB GROUP
+
+Any and every drop that can be obtained through the hatchet is configurable here in their own categories.
+
+### Hatchet / Allow Drops From Baby Mobs
+
+> Allows additional or unique drops to also be obtained through baby variant mobs. (how DARE you)
+
+Defaults to **true**.
+
+### Hatchet / Disable Global Hatchet Drops
+
+> Disables special drops provided by hatchets from groups of mobs.
+
+Defaults to **false**.
+
+### Hatchet / Disable Hatchet Drops
+
+> Disables special drops provided by hatchets.
+
+Defaults to **false**.
+
+### Hatchet / Max Pressurised Hatchet Actions
+
+> Amount of free Pressurised Hatchet actions provided by one filled Copper Backtank. Set to 0 makes Pressurised Hatchets unbreakable.
+
+Defaults to **2000**.
+
 ### Stone Generation / Allow Asurine Fluid Interaction
 
 > Controls whether or not Asurine can be generated via Lava Source + Flowing Royal Cider. If set to false, it will simply generate Crying Obsidian as if both fluids were flowing.
