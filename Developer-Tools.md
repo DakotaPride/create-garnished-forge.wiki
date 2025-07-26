@@ -385,6 +385,7 @@ public class ExampleConditions extends MobConditions {
 
     @EventBusSubscriber(modid = ExampleMod.ID, bus = EventBusSubscriber.Bus.GAME)
     static class ExampleConditionsEvent {
+        @SubscribeEvent
         private static void createExampleConditions(LivingDeathEvent event) {
             LivingEntity entity = event.getEntity();
             DamageSource source = event.getSource();
