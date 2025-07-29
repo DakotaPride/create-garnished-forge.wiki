@@ -402,6 +402,8 @@ public class ExampleConditions extends MobConditions {
 
 The `PressurisedHatchetItem` class can either be registered with no additional parameters or you can pass a `Tier` (Tiers.DIAMOND for example). The regular Pressurised Hatchet item introduced by Create: Garnished Reworked uses Tiers.IRON.
 
+The `PressurisedHatchetItem` class requires you to pass it's item properties and also whether or not the hatchet is allowed to have "creative" abilities. "Creative" abilities is referencing the chance of which an item has to drop while using the tool. If this value is passed as `false`, it will just utilise the configured/default values. However, if this value is passed as `true`, then the chances will be "rigged" and will always drop the given items. You can also pass a `Tier` (Tiers.DIAMOND for example). The regular Pressurised Hatchet item introduced by Create: Garnished Reworked uses Tiers.IRON.
+
 An example for registration is shown below assuming that we're continuing off of the previous examples.
 
 ```
@@ -413,12 +415,12 @@ import net.minecraft.world.entity.EntityType;
 public class ExampleModItems {
 
     static {
-        ExampleMod.REGISTRATE.setCreativeTab(ExampleModCreativeModeTabs.GARNISHED);
+        ExampleMod.REGISTRATE.setCreativeTab(ExampleModCreativeModeTabs.EXAMPLE_MOD);
     }
 
     public static final ItemEntry<FromHatchetItem> ZOMBIE_BRAIN = ExampleMod.REGISTRATE.item("zombie_brain", p -> new FromHatchetItem(EntityType.ZOMBIE, p)).register();
 
-    public static final ItemEntry<PressurisedHatchetItem> BRASS_PRESSURISED_HATCHET = ExampleMod.REGISTRATE.item("brass_pressurised_hatchet", p -> new PressurisedHatchetItem(Tiers.DIAMOND, p))
+    public static final ItemEntry<PressurisedHatchetItem> BRASS_PRESSURISED_HATCHET = ExampleMod.REGISTRATE.item("brass_pressurised_hatchet", p -> new PressurisedHatchetItem(Tiers.DIAMOND, p, false))
             .properties(p -> p.stacksTo(1).durability(400).rarity(Rarity.UNCOMMON))
             // If you want to have more information for your custom hatchet, change this to your needs
             .onRegister(s -> ItemDescription.useKey(s, "item.creategarnished.pressurised_hatchet"))
